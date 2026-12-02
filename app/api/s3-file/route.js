@@ -3,16 +3,16 @@ import sharp from "sharp";
 import { NextResponse } from "next/server";
 
 const s3Client = new S3Client({
-    region: process.env.NEXT_PUBLIC_AWS_S3_REGION,
+    region: process.env.AWS_S3_REGION,
     credentials: {
-        accessKeyId: process.env.NEXT_PUBLIC_AWS_S3_ACCESS_KEY_ID,
-        secretAccessKey: process.env.NEXT_PUBLIC_AWS_S3_SECRET_ACCESS_KEY,
+        accessKeyId: process.env.AWS_S3_ACCESS_KEY_ID,
+        secretAccessKey: process.env.AWS_S3_SECRET_ACCESS_KEY,
     },
 });
 
 async function uploadSchoolPic(fileBuffer, fileName) {
     const uploadParams = {
-        Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME,
+        Bucket: process.env.AWS_S3_BUCKET_NAME,
         Key: `mokyklos/${fileName}-${Date.now()}.jpg`,
         Body: fileBuffer,
         ContentType: "image/jpeg",
@@ -25,7 +25,7 @@ async function uploadSchoolPic(fileBuffer, fileName) {
 
 async function uploadTeacherPic(fileBuffer, fileName) {
     const uploadParams = {
-        Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME,
+        Bucket: process.env.AWS_S3_BUCKET_NAME,
         Key: `mokytojai/${fileName}-${Date.now()}.jpg`,
         Body: fileBuffer,
         ContentType: "image/jpeg",

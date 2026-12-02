@@ -1,6 +1,7 @@
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { NextResponse } from "next/server";
+import { getToken } from "next-auth/jwt";
 
 const s3Client = new S3Client({
     region: process.env.NEXT_PUBLIC_AWS_S3_REGION,
@@ -37,6 +38,11 @@ async function uploadTeacherPic(fileBuffer, fileName) {
 }
 
 export async function POST(req) {
+    const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+    if (!token) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const formData = await req.formData();
 
